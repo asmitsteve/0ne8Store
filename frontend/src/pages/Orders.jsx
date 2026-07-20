@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Package, ArrowRight } from "lucide-react";
 import { api } from "@/lib/api";
+import { formatINR } from "@/lib/currency";
 
 export default function Orders() {
   const [orders, setOrders] = useState([]);
@@ -45,7 +46,7 @@ export default function Orders() {
               </div>
               <div className="text-right">
                 <div className="label-mono">Total</div>
-                <div className="font-['Anton'] text-3xl">${o.total.toFixed(2)}</div>
+                <div className="font-['Anton'] text-3xl">{formatINR(o.total)}</div>
               </div>
               <div>
                 <div className="label-mono">Status</div>
@@ -59,7 +60,7 @@ export default function Orders() {
                   <div className="text-xs">
                     <div className="font-bold uppercase line-clamp-2">{it.name}</div>
                     <div className="text-[#4A4A4A] mt-1">Qty {it.quantity}</div>
-                    <div className="font-bold">${it.price.toFixed(2)}</div>
+                    <div className="font-bold">{formatINR(it.price)}</div>
                   </div>
                 </div>
               ))}

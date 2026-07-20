@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Package, Users, ShoppingBag, DollarSign, Plus, Pencil, Trash2, X } from "lucide-react";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
+import { formatINR } from "@/lib/currency";
 
 const empty = { name: "", description: "", price: 0, category: "Sneakers", image: "", stock: 0, featured: false };
 
@@ -84,7 +85,7 @@ export default function Admin() {
             { label: "Products", value: stats.total_products, Icon: Package },
             { label: "Users", value: stats.total_users, Icon: Users },
             { label: "Orders", value: stats.total_orders, Icon: ShoppingBag },
-            { label: "Revenue", value: `$${stats.revenue.toFixed(2)}`, Icon: DollarSign },
+            { label: "Revenue", value: formatINR(stats.revenue), Icon: DollarSign },
           ].map((s, i, a) => (
             <div key={s.label} className={`p-6 ${i < a.length - 1 ? "md:border-r-2" : ""} border-b-2 md:border-b-0 ${i < 2 ? "border-b-2" : ""} md:border-b-0 border-[#0A0A0A]`}>
               <div className="flex items-center justify-between">
@@ -123,7 +124,7 @@ export default function Admin() {
                     <td className="p-3"><img src={p.image} alt={p.name} className="w-12 h-12 object-cover border-2 border-[#0A0A0A]" /></td>
                     <td className="p-3 font-bold uppercase">{p.name}</td>
                     <td className="p-3">{p.category}</td>
-                    <td className="p-3 font-bold">${p.price.toFixed(2)}</td>
+                    <td className="p-3 font-bold">{formatINR(p.price)}</td>
                     <td className="p-3">{p.stock}</td>
                     <td className="p-3 text-right">
                       <button data-testid={`admin-edit-${p.id}`} onClick={() => openEdit(p)} className="p-2 hover:bg-[#0A0A0A] hover:text-white border-2 border-[#0A0A0A] mr-2">
@@ -159,7 +160,7 @@ export default function Admin() {
                   <td className="p-3 font-mono text-xs">{o.id.slice(0, 8).toUpperCase()}</td>
                   <td className="p-3">{new Date(o.created_at).toLocaleDateString()}</td>
                   <td className="p-3">{o.items.length}</td>
-                  <td className="p-3 font-bold">${o.total.toFixed(2)}</td>
+                  <td className="p-3 font-bold">{formatINR(o.total)}</td>
                   <td className="p-3"><span className="bg-[#0A0A0A] text-white uppercase text-xs px-2 py-1">{o.status}</span></td>
                 </tr>
               ))}
@@ -221,7 +222,7 @@ export default function Admin() {
                   </select>
                 </div>
                 <div>
-                  <div className="label-mono mb-2">Price ($)</div>
+                  <div className="label-mono mb-2">Price (₹)</div>
                   <input data-testid="form-price" required type="number" step="0.01" value={form.price} onChange={e => setForm({...form, price: e.target.value})} className="brutal-input" />
                 </div>
                 <div>

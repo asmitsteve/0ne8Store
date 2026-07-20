@@ -4,6 +4,11 @@ import { CheckCircle2, Lock } from "lucide-react";
 import { api } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { toast } from "sonner";
+import { formatINR } from "@/lib/currency";
+
+const FREE_SHIPPING_THRESHOLD = 5000;
+const SHIPPING_FEE = 199;
+const TAX_RATE = 0.08;
 
 export default function Checkout() {
   const { cart, totalPrice, refreshCart } = useCart();
@@ -35,8 +40,8 @@ export default function Checkout() {
     }
   };
 
-  const shipping = totalPrice > 200 ? 0 : 15;
-  const tax = totalPrice * 0.08;
+  const shipping = totalPrice > FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const tax = totalPrice * TAX_RATE;
   const grand = totalPrice + shipping + tax;
 
   return (
@@ -80,18 +85,18 @@ export default function Checkout() {
               {cart.items.map(it => (
                 <div key={it.product_id} className="flex justify-between text-xs gap-2">
                   <span className="truncate">{it.product?.name} × {it.quantity}</span>
-                  <span className="font-bold">${(it.product?.price * it.quantity).toFixed(2)}</span>
+                  <span className="font-bold">{formatINR(it.product?.price * it.quantity)}</span>
                 </div>
               ))}
             </div>
             <div className="border-t-2 border-[#0A0A0A] pt-4 space-y-2 text-sm">
-              <div className="flex justify-between"><span>Subtotal</span><span>${totalPrice.toFixed(2)}</span></div>
-              <div className="flex justify-between"><span>Shipping</span><span>{shipping === 0 ? "FREE" : `$${shipping.toFixed(2)}`}</span></div>
-              <div className="flex justify-between"><span>Tax</span><span>${tax.toFixed(2)}</span></div>
+              <div className="flex justify-between"><span>Subtotal</span><span>{formatINR(totalPrice)}</span></div>
+              <div className="flex justify-between"><span>Shipping</span><span>{shipping === 0 ? "FREE" : formatINR(shipping)}</span></div>
+              <div className="flex justify-between"><span>Tax</span><span>{formatINR(tax)}</span></div>
             </div>
             <div className="border-t-2 border-[#0A0A0A] pt-4 flex justify-between items-baseline">
               <span className="label-mono">Total</span>
-              <span data-testid="checkout-total" className="font-['Anton'] text-3xl">${grand.toFixed(2)}</span>
+              <span data-testid="checkout-total" className="font-['Anton'] text-3xl">{formatINR(grand)}</span>
             </div>
             <button data-testid="place-order-btn" type="submit" disabled={submitting} className="brutal-btn brutal-btn-accent w-full disabled:opacity-60">
               <CheckCircle2 className="w-4 h-4" /> {submitting ? "PROCESSING..." : "PLACE ORDER"}

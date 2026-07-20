@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Heart, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { formatINR } from "@/lib/currency";
 
 export default function ProductCard({ product }) {
   const { addToCart, toggleWishlist, isWishlisted } = useCart();
@@ -28,7 +29,7 @@ export default function ProductCard({ product }) {
           <p className="text-xs text-[#4A4A4A] line-clamp-2 mt-1">{product.description}</p>
         </div>
         <div className="mt-auto flex items-center justify-between gap-2 pt-2 border-t-2 border-[#0A0A0A]">
-          <span className="font-['Anton'] text-2xl">${product.price.toFixed(0)}</span>
+          <span className="font-['Anton'] text-2xl">{formatINR(product.price)}</span>
           <button
             data-testid={`product-add-${product.id}`}
             onClick={() => addToCart(product.id, 1)}

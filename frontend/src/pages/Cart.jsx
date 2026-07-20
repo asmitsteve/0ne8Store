@@ -2,6 +2,11 @@ import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Minus, Plus, Trash2, ArrowRight, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { formatINR } from "@/lib/currency";
+
+const FREE_SHIPPING_THRESHOLD = 5000;
+const SHIPPING_FEE = 199;
+const TAX_RATE = 0.08;
 
 export default function Cart() {
   const { cart, updateCart, removeFromCart, totalPrice } = useCart();
@@ -37,7 +42,7 @@ export default function Cart() {
                 <Link to={`/product/${item.product_id}`} className="font-['Anton'] uppercase text-xl md:text-2xl leading-tight mt-1 hover:text-[#FF3B30]">
                   {item.product?.name}
                 </Link>
-                <div className="font-['Anton'] text-2xl mt-auto">${(item.product?.price * item.quantity).toFixed(2)}</div>
+                <div className="font-['Anton'] text-2xl mt-auto">{formatINR(item.product?.price * item.quantity)}</div>
               </div>
               <div className="flex flex-col items-end gap-3">
                 <button data-testid={`cart-remove-${item.product_id}`} onClick={() => removeFromCart(item.product_id)} className="p-2 hover:bg-[#FF3B30] hover:text-white border-2 border-[#0A0A0A]">
@@ -61,13 +66,13 @@ export default function Cart() {
           <div className="brutal-border p-6 space-y-4 sticky top-24">
             <h3 className="font-['Anton'] uppercase text-3xl">Summary</h3>
             <div className="border-t-2 border-[#0A0A0A] pt-4 space-y-2 text-sm">
-              <div className="flex justify-between"><span>Subtotal</span><span data-testid="cart-subtotal">${totalPrice.toFixed(2)}</span></div>
-              <div className="flex justify-between"><span>Shipping</span><span>{totalPrice > 200 ? "FREE" : "$15.00"}</span></div>
-              <div className="flex justify-between"><span>Tax (est.)</span><span>${(totalPrice * 0.08).toFixed(2)}</span></div>
+              <div className="flex justify-between"><span>Subtotal</span><span data-testid="cart-subtotal">{formatINR(totalPrice)}</span></div>
+              <div className="flex justify-between"><span>Shipping</span><span>{totalPrice > FREE_SHIPPING_THRESHOLD ? "FREE" : formatINR(SHIPPING_FEE)}</span></div>
+              <div className="flex justify-between"><span>Tax (est.)</span><span>{formatINR(totalPrice * TAX_RATE)}</span></div>
             </div>
             <div className="border-t-2 border-[#0A0A0A] pt-4 flex justify-between items-baseline">
               <span className="label-mono">Total</span>
-              <span data-testid="cart-total" className="font-['Anton'] text-3xl">${(totalPrice + (totalPrice > 200 ? 0 : 15) + totalPrice * 0.08).toFixed(2)}</span>
+              <span data-testid="cart-total" className="font-['Anton'] text-3xl">{formatINR(totalPrice + (totalPrice > FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE) + totalPrice * TAX_RATE)}</span>
             </div>
             <button data-testid="checkout-btn" onClick={() => nav("/checkout")} className="brutal-btn brutal-btn-accent w-full">
               CHECKOUT <ArrowRight className="w-4 h-4" />

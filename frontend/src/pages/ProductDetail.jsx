@@ -4,6 +4,7 @@ import { Heart, ShoppingBag, Minus, Plus, ArrowLeft, Star } from "lucide-react";
 import { api } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import ProductCard from "@/components/ProductCard";
+import { formatINR } from "@/lib/currency";
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -48,7 +49,7 @@ export default function ProductDetail() {
             </div>
             <span className="label-mono text-xs">{product.rating.toFixed(1)}</span>
           </div>
-          <div data-testid="product-price" className="font-['Anton'] text-5xl mt-6">${product.price.toFixed(2)}</div>
+          <div data-testid="product-price" className="font-['Anton'] text-5xl mt-6">{formatINR(product.price)}</div>
           <p className="text-sm mt-6 leading-relaxed text-[#4A4A4A]">{product.description}</p>
 
           <div className="mt-8 border-t-2 border-[#0A0A0A] pt-6">
