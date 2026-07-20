@@ -1,4 +1,4 @@
-# OBSIDIAN/SHOP — Product Requirements Document
+# One8Store — Product Requirements Document
 
 ## Original Problem Statement
 Build a full-stack MERN e-commerce web application for a college capstone project.

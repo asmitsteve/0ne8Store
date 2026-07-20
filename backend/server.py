@@ -22,11 +22,11 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 # JWT
-JWT_SECRET = os.environ.get('JWT_SECRET', 'brutalist-shop-secret-key-change-in-prod')
+JWT_SECRET = os.environ.get('JWT_SECRET', 'one8store-secret-key-change-in-prod')
 JWT_ALGORITHM = 'HS256'
 JWT_EXPIRATION_HOURS = 24 * 7
 
-app = FastAPI(title="Brutalist Shop API")
+app = FastAPI(title="One8Store API")
 api_router = APIRouter(prefix="/api")
 security = HTTPBearer(auto_error=False)
 
@@ -402,7 +402,7 @@ async def admin_users(admin=Depends(require_admin)):
 # ============ Seed ============
 SEED_PRODUCTS = [
     # Sneakers
-    {"name": "OBSIDIAN LOW-TOP", "description": "Raw canvas silhouette. Vulcanized rubber sole. Made for concrete.", "price": 129.00, "category": "Sneakers", "image": "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?crop=entropy&cs=srgb&fm=jpg&w=940&q=80", "stock": 24, "rating": 4.7, "featured": True},
+    {"name": "ONE8 LOW-TOP", "description": "Raw canvas silhouette. Vulcanized rubber sole. Made for concrete.", "price": 129.00, "category": "Sneakers", "image": "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?crop=entropy&cs=srgb&fm=jpg&w=940&q=80", "stock": 24, "rating": 4.7, "featured": True},
     {"name": "STATIC RUNNER 002", "description": "High-density foam midsole. Reflective heel tab. Everyday brutalism.", "price": 189.00, "category": "Sneakers", "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=940&q=80", "stock": 18, "rating": 4.5, "featured": True},
     {"name": "CONCRETE HI 07", "description": "High-top leather. Chunky sole. Reinforced toe cap.", "price": 215.00, "category": "Sneakers", "image": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=940&q=80", "stock": 12, "rating": 4.6, "featured": False},
     {"name": "ARCH LO SLATE", "description": "Suede upper. Grey palette. Minimal branding.", "price": 149.00, "category": "Sneakers", "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=940&q=80", "stock": 30, "rating": 4.4, "featured": False},
@@ -412,7 +412,7 @@ SEED_PRODUCTS = [
     {"name": "STEEL BOMBER", "description": "Satin bomber jacket with ribbed cuffs. Utilitarian silhouette.", "price": 229.00, "category": "Jackets", "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=940&q=80", "stock": 20, "rating": 4.3, "featured": False},
     {"name": "DENIM RAW WORK", "description": "13oz raw selvedge denim. Reinforced stitching.", "price": 189.00, "category": "Jackets", "image": "https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=940&q=80", "stock": 22, "rating": 4.5, "featured": False},
     # Tops
-    {"name": "MONO TEE - OBSIDIAN", "description": "Heavyweight 240gsm cotton. Boxed fit. Pure black.", "price": 65.00, "category": "Tops", "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=940&q=80", "stock": 60, "rating": 4.6, "featured": True},
+    {"name": "MONO TEE - CORE", "description": "Heavyweight 240gsm cotton. Boxed fit. Pure black.", "price": 65.00, "category": "Tops", "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=940&q=80", "stock": 60, "rating": 4.6, "featured": True},
     {"name": "GRAPHIC HOODIE 03", "description": "Loop-back French terry. Screen-printed backprint.", "price": 145.00, "category": "Tops", "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=940&q=80", "stock": 40, "rating": 4.7, "featured": False},
     {"name": "STATIC LONGSLEEVE", "description": "Ribbed cuffs. Oversized drop shoulder.", "price": 89.00, "category": "Tops", "image": "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=940&q=80", "stock": 45, "rating": 4.4, "featured": False},
     {"name": "GRID CREWNECK", "description": "Cotton fleece crewneck. Structured grid embroidery.", "price": 119.00, "category": "Tops", "image": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=940&q=80", "stock": 35, "rating": 4.5, "featured": False},
@@ -421,7 +421,7 @@ SEED_PRODUCTS = [
     {"name": "WIDE-LEG DENIM", "description": "Rigid denim. Wide-leg silhouette. Contrast stitch.", "price": 179.00, "category": "Bottoms", "image": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=940&q=80", "stock": 26, "rating": 4.6, "featured": False},
     {"name": "TRACK PANT V2", "description": "Technical nylon. Zippered cuffs. Athletic taper.", "price": 149.00, "category": "Bottoms", "image": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=940&q=80", "stock": 32, "rating": 4.3, "featured": False},
     # Accessories
-    {"name": "OBSIDIAN CAP", "description": "6-panel structured cap. Woven label. Black on black.", "price": 55.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=940&q=80", "stock": 80, "rating": 4.5, "featured": False},
+    {"name": "ONE8 CAP", "description": "6-panel structured cap. Woven label. Black on black.", "price": 55.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=940&q=80", "stock": 80, "rating": 4.5, "featured": False},
     {"name": "SIGNAL CROSSBODY", "description": "Water-resistant nylon crossbody. Modular strap system.", "price": 95.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=940&q=80", "stock": 40, "rating": 4.6, "featured": True},
     {"name": "GRAPHITE SUNGLASSES", "description": "Acetate frame. UV400 lenses. Sharp geometry.", "price": 179.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1508296695146-257a814070b4?w=940&q=80", "stock": 50, "rating": 4.4, "featured": False},
     {"name": "CHAIN BELT", "description": "Anodized aluminum chain belt. Adjustable fit.", "price": 79.00, "category": "Accessories", "image": "https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=940&q=80", "stock": 30, "rating": 4.2, "featured": False},
@@ -452,6 +452,10 @@ async def seed_db():
             "role": "user",
             "created_at": datetime.now(timezone.utc).isoformat(),
         })
+    # Rebrand: rename any legacy OBSIDIAN product names to One8Store equivalents
+    await db.products.update_many({"name": "OBSIDIAN LOW-TOP"}, {"$set": {"name": "ONE8 LOW-TOP"}})
+    await db.products.update_many({"name": "MONO TEE - OBSIDIAN"}, {"$set": {"name": "MONO TEE - CORE"}})
+    await db.products.update_many({"name": "OBSIDIAN CAP"}, {"$set": {"name": "ONE8 CAP"}})
     # Seed products
     count = await db.products.count_documents({})
     if count == 0:

@@ -33,7 +33,7 @@ export default function Login() {
   return (
     <div data-testid="login-page" className="min-h-[80vh] grid md:grid-cols-2">
       <div className="hidden md:flex bg-[#0A0A0A] text-white p-12 flex-col justify-between border-r-2 border-[#0A0A0A]">
-        <Link to="/" className="font-['Anton'] uppercase text-3xl">OBSIDIAN<span className="text-[#FF3B30]">/</span>SHOP</Link>
+        <Link to="/" className="font-['Anton'] uppercase text-3xl">ONE<span className="text-[#FF3B30]">8</span>STORE</Link>
         <div>
           <h1 className="font-['Anton'] uppercase text-6xl leading-none">Sign in.<br/>Stay <span className="text-[#FF3B30]">raw</span>.</h1>
           <p className="text-sm mt-4 opacity-70 max-w-md">Access your bag, wishlist, and order history. Members get first look at drops.</p>

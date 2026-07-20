@@ -23,7 +23,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 bg-white border-b-2 border-[#0A0A0A]" data-testid="site-navbar">
       <div className="flex items-center justify-between px-6 md:px-12 py-4">
         <Link to="/" data-testid="nav-logo" className="text-3xl md:text-4xl font-['Anton'] uppercase tracking-tight leading-none">
-          OBSIDIAN<span className="text-[#FF3B30]">/</span>SHOP
+          ONE<span className="text-[#FF3B30]">8</span>STORE
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">

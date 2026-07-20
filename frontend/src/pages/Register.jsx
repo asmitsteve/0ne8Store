@@ -25,7 +25,7 @@ export default function Register() {
   return (
     <div data-testid="register-page" className="min-h-[80vh] grid md:grid-cols-2">
       <div className="hidden md:flex bg-[#FF3B30] text-white p-12 flex-col justify-between border-r-2 border-[#0A0A0A]">
-        <Link to="/" className="font-['Anton'] uppercase text-3xl">OBSIDIAN<span className="text-[#0A0A0A]">/</span>SHOP</Link>
+        <Link to="/" className="font-['Anton'] uppercase text-3xl">ONE<span className="text-[#0A0A0A]">8</span>STORE</Link>
         <div>
           <h1 className="font-['Anton'] uppercase text-6xl leading-none">Join the <span className="outline-text" style={{ WebkitTextStrokeColor: "#0A0A0A" }}>fam</span>.</h1>
           <p className="text-sm mt-4 opacity-90 max-w-md">Early drops. Members-only sizes. Fast lane checkout.</p>

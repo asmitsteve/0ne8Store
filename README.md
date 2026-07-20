@@ -1,8 +1,8 @@
-# OBSIDIAN/SHOP — Full-Stack E-Commerce (Capstone)
+# One8Store — Full-Stack E-Commerce (Capstone)
 
 A brutalist-streetwear e-commerce web app built with **React + FastAPI + MongoDB**.
 
-> **Note**: The problem statement mentioned MERN (Node/Express). This environment is FastAPI + Python for the backend, so the API layer is implemented in FastAPI. All other requirements (React frontend, MongoDB, JWT auth, Tailwind, REST APIs, env vars, admin dashboard, CRUD, etc.) are fulfilled.
+> **Note**: The original problem statement mentioned MERN (Node/Express). This environment is FastAPI + Python for the backend, so the API layer is implemented in FastAPI. All other requirements (React frontend, MongoDB, JWT auth, Tailwind, REST APIs, env vars, admin dashboard, CRUD, etc.) are fulfilled.
 
 ## Tech Stack
 - **Frontend**: React 19, Tailwind CSS, React Router, Sonner, Lucide-React, Axios
@@ -59,7 +59,7 @@ cd backend
 pip install -r requirements.txt
 # .env
 # MONGO_URL="mongodb://localhost:27017"
-# DB_NAME="obsidian_shop"
+# DB_NAME="one8store"
 uvicorn server:app --reload --host 0.0.0.0 --port 8001
 ```
 
