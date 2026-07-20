@@ -1,0 +1,139 @@
+{
+  "theme": "Neo-Brutalist / Streetwear E-commerce",
+  "theme_mode": "light",
+  "typography": {
+    "heading_font": "Anton",
+    "heading_font_import": "@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');",
+    "body_font": "IBM Plex Mono",
+    "body_font_import": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');",
+    "rules": {
+      "headings": "font-['Anton'] uppercase tracking-tight leading-none text-obsidian",
+      "body": "font-['IBM_Plex_Mono'] text-base tracking-tight leading-relaxed",
+      "labels": "font-['IBM_Plex_Mono'] uppercase tracking-[0.2em] text-xs font-bold",
+      "hierarchy": {
+        "h1": "text-4xl sm:text-5xl lg:text-6xl",
+        "h2": "text-2xl sm:text-3xl lg:text-4xl",
+        "h3": "text-xl sm:text-2xl",
+        "h4": "text-lg sm:text-xl",
+        "body": "text-base sm:text-sm"
+      },
+      "anti_pattern_check": "NEVER use Inter, Roboto, or generic sans-serif for headings."
+    }
+  },
+  "colors": {
+    "base": {
+      "background": "#FFFFFF",
+      "surface": "#F4F4F0",
+      "border": "#0A0A0A"
+    },
+    "text": {
+      "primary": "#0A0A0A",
+      "secondary": "#4A4A4A",
+      "inverse": "#FFFFFF"
+    },
+    "accent": {
+      "primary": "#FF3B30",
+      "hover": "#CC2F26",
+      "browser_link": "#0000FF"
+    },
+    "rules": {
+      "contrast": "Always maintain WCAG AA standard or APCA guidelines.",
+      "tints": "Never use pure #000000 or #808080. Use #0A0A0A (Obsidian)."
+    }
+  },
+  "layouts": {
+    "spacing": {
+      "philosophy": "Massive generous spacing combined with dense brutalist grids. Use p-8, p-12, p-16.",
+      "container_padding": "p-6 md:p-12"
+    },
+    "grid_system": {
+      "marketing": "Mode A: 'Tetris' Grid. Asymmetrical grid-cols-1 md:grid-cols-12. gap-0 or gap-8. Elements span multiple columns with extreme size contrast.",
+      "dashboard_admin": "Mode B: High Density Grid. grid-cols-1 md:grid-cols-4 gap-4. Every pixel utilized.",
+      "product_listing": "Dense 3-column or 4-column border-collapse grid. Items have border-r border-b border-obsidian."
+    },
+    "navigation": "Sticky, solid white background (bg-white border-b-2 border-obsidian). DO NOT USE fully transparent navs. Include massive logo typography and links.",
+    "footer": "Massive typography (text-[10vw]). Inverted contrast: dark background, white text. py-24."
+  },
+  "surfaces_and_borders": {
+    "cards": "Flat solid surfaces. 2px solid #0A0A0A border. NO rounded corners (rounded-none).",
+    "shadows": "Hard drop shadow: shadow-[4px_4px_0px_0px_rgba(10,10,10,1)]. Remove shadow on active/click state and translate down translate-x-[4px] translate-y-[4px].",
+    "glassmorphism": "Avoid in this brutalist theme. Stick to solid backgrounds and heavy borders."
+  },
+  "components": {
+    "button": "rounded-none border-2 border-obsidian bg-white text-obsidian uppercase font-bold hover:bg-obsidian hover:text-white transition-colors duration-200. CTA use bg-[#FF3B30] text-white hover:bg-[#CC2F26].",
+    "inputs": "rounded-none border-2 border-obsidian bg-surface p-4 focus:ring-0 focus:outline-none focus:border-accent-primary.",
+    "dropdowns": "Solid background (bg-white), 2px border border-obsidian, hard shadow. NO transparency.",
+    "modals": "Square edges, heavy border, backdrop-blur-sm bg-black/50.",
+    "badges": "rounded-none border border-obsidian bg-[#FF3B30] text-white text-xs px-2 py-1 uppercase"
+  },
+  "motion": {
+    "hover_states": "Harsh, immediate inversions (white to black) or hard translations.",
+    "page_transitions": "Instant or minimal opacity fades. Keep it raw.",
+    "marquee": "The 'Kinetic Texture'. Use massive outline text running in the background for hero or category separators."
+  },
+  "visual_enhancers": {
+    "textures": "Include a subtle SVG noise/grain overlay across the entire body to kill digital flatness.",
+    "borders": "Expose the skeleton. Make grid borders visible using border-collapse techniques."
+  },
+  "accessibility": {
+    "contrast": "Strict APCA/WCAG adherence.",
+    "focus": "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-obsidian.",
+    "reduced_motion": "Respect prefers-reduced-motion media query."
+  },
+  "image_urls": {
+    "hero_model_1": {
+      "url": "https://images.pexels.com/photos/7880141/pexels-photo-7880141.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Trendy man in a jacket poses confidently in a rustic urban setting. Fashion forward and cool.",
+      "category": "Hero Section / Landing Page Main Graphic"
+    },
+    "hero_model_2": {
+      "url": "https://images.unsplash.com/photo-1532332248682-206cc786359f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHw0fHxzdHJlZXR3ZWFyJTIwZmFzaGlvbiUyMG1vZGVsfGVufDB8fHx8MTc4NDU3NjA5NXww&ixlib=rb-4.1.0&q=85",
+      "description": "man standing near clear glass building and tree during daytime",
+      "category": "Lookbook / Marketing Secondary Image"
+    },
+    "product_sneakers_1": {
+      "url": "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBzbmVha2Vyc3xlbnwwfHx8fDE3ODQ1NzYwOTV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "a pair of white and brown shoes on a table",
+      "category": "Product Listing / Product Detail (Sneakers)"
+    },
+    "product_jacket_1": {
+      "url": "https://images.pexels.com/photos/12955710/pexels-photo-12955710.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Stylish young man with dark hair posing in a studio wearing a leather jacket.",
+      "category": "Product Listing / Product Detail (Jackets)"
+    },
+    "product_jacket_2": {
+      "url": "https://images.pexels.com/photos/28758137/pexels-photo-28758137.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Portrait of a man wearing a modern grey winter sports jacket. Perfect for outdoor activities.",
+      "category": "Product Listing / Product Detail (Jackets)"
+    }
+  },
+  "iconography": {
+    "library": "lucide-react",
+    "usage": "Use sharp, high-contrast stroke weights (e.g., 2px or 3px). Ensure icons scale proportionately with massive text."
+  },
+  "instructions_to_main_agent": {
+    "1": "You MUST configure Tailwind config to include the custom font families ('Anton' and 'IBM Plex Mono') and colors (obsidian, surface).",
+    "2": "For the landing page, construct a raw, brutalist layout featuring a massive marquee (react-fast-marquee), oversized text overlapping the hero images, and heavy solid black borders.",
+    "3": "Product List & Product Detail MUST feel immersive yet raw. Use large imagery, split-screen desktop layouts, and sticky checkout action boxes.",
+    "4": "Shadcn components must be stripped of their default soft borders and rounded corners. Replace them with sharp corners, hard black borders, and high-contrast hover states.",
+    "5": "Do not center align the entire layout. Keep text left-aligned, raw, and pushed against boundaries.",
+    "6": "Add `data-testid` to all interactive elements (buttons, inputs, cart items, filters).",
+    "7": "Admin Dashboard must follow Mode B: High Density Grid with sharp border-collapse styles. Avoid floating soft cards.",
+    "8": "Use `sonner` for toast notifications and ensure the toast styling matches the brutalist theme (square, black border, white bg)."
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy (using hard drop shadows, not blurred shadows for this specific brutalist theme).",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements.",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text.",
+    "For this brutalist theme, do not use pill-shaped buttons; use absolute sharp edges.",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons.",
+    "Every interaction needs micro-animations - hover states (hard inversion), translations, and entrance animations.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Main agent relies on these image URLs. Missing categories = main agent will use placeholder text which is FORBIDDEN.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Use sonner for toast notifications (located in /app/src/components/ui/sonner.tsx if available or configure it)."
+  ]
+}
